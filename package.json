@@ -1,0 +1,13 @@
+{
+  "name": "fireflies-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public front page for fireflies, on simulated data. Static; served by Cloudflare Workers assets.",
+  "scripts": {
+    "dry": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.106.0"
+  }
+}

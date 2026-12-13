@@ -1,0 +1,22 @@
+{
+  // Cloudflare Workers config, assets only: the same shape as tonydefazio.com, colonel_kernel
+  // and bugarach. There is no server script and no build step; Cloudflare serves ./site as
+  // committed, so what is deployed is exactly what is in the repository.
+  "name": "fireflies-site",
+  "compatibility_date": "2026-07-01",
+  "workers_dev": true,
+  "preview_urls": true,
+
+  // The subdomain is declared here, not clicked. On `wrangler deploy` Cloudflare creates the
+  // DNS record and certificate itself (tonydefazio.com's nameservers delegate to Cloudflare;
+  // Porkbun is only the registrar). Checked 2026-12-13: fireflies.tonydefazio.com resolved to
+  // nothing, so the first deploy creates the record and replaces nothing. A custom_domain
+  // route takes the hostname over, so look before pointing it anywhere else.
+  "routes": [
+    { "pattern": "fireflies.tonydefazio.com", "custom_domain": true }
+  ],
+
+  "assets": {
+    "directory": "./site"
+  }
+}
