@@ -1,0 +1,209 @@
+{
+  "freq": {
+    "anova": [
+      {
+        "term": "group_id",
+        "num Df": 3,
+        "den Df": 13.4,
+        "F": 3.64,
+        "Pr(>F)": 0.0408,
+        "_row": "group_id"
+      },
+      {
+        "term": "treatment",
+        "num Df": 1,
+        "den Df": 1310,
+        "F": 261,
+        "Pr(>F)": 1.31e-53,
+        "_row": "treatment"
+      },
+      {
+        "term": "group_id:treatment",
+        "num Df": 3,
+        "den Df": 1310,
+        "F": 25.6,
+        "Pr(>F)": 4.54e-16,
+        "_row": "group_id:treatment"
+      }
+    ],
+    "pairs": [
+      {
+        "group_id": "A",
+        "contrast": "drug - baseline",
+        "estimate": 0.107,
+        "SE": 0.0102,
+        "df": 1310,
+        "t.ratio": 10.5,
+        "p.adj": 2.43e-24
+      },
+      {
+        "group_id": "B",
+        "contrast": "drug - baseline",
+        "estimate": 0.029,
+        "SE": 0.0101,
+        "df": 1310,
+        "t.ratio": 2.86,
+        "p.adj": 0.017
+      },
+      {
+        "group_id": "C",
+        "contrast": "drug - baseline",
+        "estimate": 0.132,
+        "SE": 0.0095,
+        "df": 1310,
+        "t.ratio": 14,
+        "p.adj": 9.9e-41
+      },
+      {
+        "group_id": "D",
+        "contrast": "drug - baseline",
+        "estimate": 0.0459,
+        "SE": 0.0091,
+        "df": 1310,
+        "t.ratio": 5.04,
+        "p.adj": 2.09e-06
+      }
+    ],
+    "n_roi": 668,
+    "n_slice": 26,
+    "n_mouse": 18
+  },
+  "amp": {
+    "anova": [
+      {
+        "term": "group_id",
+        "num Df": 3,
+        "den Df": 11.3,
+        "F": 0.187,
+        "Pr(>F)": 0.903,
+        "_row": "group_id"
+      },
+      {
+        "term": "treatment",
+        "num Df": 1,
+        "den Df": 787,
+        "F": 3.76,
+        "Pr(>F)": 0.0529,
+        "_row": "treatment"
+      },
+      {
+        "term": "group_id:treatment",
+        "num Df": 3,
+        "den Df": 787,
+        "F": 1.59,
+        "Pr(>F)": 0.191,
+        "_row": "group_id:treatment"
+      }
+    ],
+    "pairs": [
+      {
+        "group_id": "A",
+        "contrast": "drug - baseline",
+        "estimate": 0.0594,
+        "SE": 0.031,
+        "df": 787,
+        "t.ratio": 1.92,
+        "p.adj": 0.222
+      },
+      {
+        "group_id": "B",
+        "contrast": "drug - baseline",
+        "estimate": 0.0006,
+        "SE": 0.0358,
+        "df": 787,
+        "t.ratio": 0.0165,
+        "p.adj": 1
+      },
+      {
+        "group_id": "C",
+        "contrast": "drug - baseline",
+        "estimate": 0.0733,
+        "SE": 0.0315,
+        "df": 786,
+        "t.ratio": 2.32,
+        "p.adj": 0.0815
+      },
+      {
+        "group_id": "D",
+        "contrast": "drug - baseline",
+        "estimate": -0.007,
+        "SE": 0.0318,
+        "df": 788,
+        "t.ratio": -0.22,
+        "p.adj": 1
+      }
+    ],
+    "n_roi": 498,
+    "n_slice": 26,
+    "n_mouse": 18
+  },
+  "width": {
+    "anova": [
+      {
+        "term": "group_id",
+        "num Df": 3,
+        "den Df": 11.3,
+        "F": 0.711,
+        "Pr(>F)": 0.565,
+        "_row": "group_id"
+      },
+      {
+        "term": "treatment",
+        "num Df": 1,
+        "den Df": 787,
+        "F": 0.146,
+        "Pr(>F)": 0.703,
+        "_row": "treatment"
+      },
+      {
+        "term": "group_id:treatment",
+        "num Df": 3,
+        "den Df": 787,
+        "F": 0.086,
+        "Pr(>F)": 0.968,
+        "_row": "group_id:treatment"
+      }
+    ],
+    "pairs": [
+      {
+        "group_id": "A",
+        "contrast": "drug - baseline",
+        "estimate": -0.0035,
+        "SE": 0.0176,
+        "df": 787,
+        "t.ratio": -0.2,
+        "p.adj": 1
+      },
+      {
+        "group_id": "B",
+        "contrast": "drug - baseline",
+        "estimate": -0.0111,
+        "SE": 0.0203,
+        "df": 787,
+        "t.ratio": -0.545,
+        "p.adj": 1
+      },
+      {
+        "group_id": "C",
+        "contrast": "drug - baseline",
+        "estimate": -0.0021,
+        "SE": 0.0179,
+        "df": 786,
+        "t.ratio": -0.119,
+        "p.adj": 1
+      },
+      {
+        "group_id": "D",
+        "contrast": "drug - baseline",
+        "estimate": 0.0026,
+        "SE": 0.0181,
+        "df": 788,
+        "t.ratio": 0.145,
+        "p.adj": 1
+      }
+    ],
+    "n_roi": 498,
+    "n_slice": 26,
+    "n_mouse": 18
+  }
+}
