@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fireflies: every cell, every slice, every group on one figure</title>
 <link rel="canonical" href="https://fireflies.tonydefazio.com/">
+<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 <meta name="description" content="fireflies is an R toolkit in development for calcium imaging: it draws cells, slice means and group means on one figure and fits mixed models where slices, not cells, carry the drug effect. All data on this page are simulated.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fireflies.tonydefazio.com/">
@@ -86,7 +87,7 @@ footer{background:var(--deep);color:var(--dim);font-size:14px;border-top:1px sol
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>fireflies</b><a href="#plots">Figure</a><a href="#why">Why</a><a href="#stats">Statistics</a><a href="#run">Status</a></div></nav>
+<nav><div class="wrap"><b>fireflies</b><a href="#plots">Figure</a><a href="#why">Why</a><a href="#stats">Statistics</a><a href="#run">Status</a><a href="/agents/">Agents</a></div></nav>
 
 <header class="band lead" id="plots"><div class="wrap">
   <div class="fig"><picture>
@@ -165,18 +166,18 @@ footer{background:var(--deep);color:var(--dim);font-size:14px;border-top:1px sol
 </div></section>
 
 <section class="band" id="run"><div class="wrap">
-  <h2>Status: not yet available to run</h2>
-  <p>fireflies is used in R in one lab today and is not yet packaged for others. The plan is for it to run in your browser, on your own computer, so your recordings never leave it.</p>
+  <h2>Status: the checker is out; figures and models are next</h2>
+  <p>The figures and models on this page are used in R in one lab and are not yet packaged for others. The first part that is packaged checks your data: <a href="https://github.com/syncytium2/fireflies-r">fireflies 0.1.0</a>, an R package and command-line tool, MIT licensed. The plan is for the rest to run in your browser, on your own computer, so your recordings never leave it.</p>
   <div class="steps">
-    <div><em>Now</em><h3>Gallery</h3><p>This page: figures and example tables.</p></div>
-    <div><em>Next</em><h3>Plots in your browser</h3><p>Load a per-ROI table, one row per cell per condition, and draw these figures locally.</p></div>
+    <div><em>Now</em><h3>Check your export</h3><p>In R or from a shell: one row per cell per condition, any column names. Every problem reported, no row dropped. <a href="/agents/">For coding agents</a>.</p></div>
+    <div><em>Next</em><h3>Plots in your browser</h3><p>Load the same table and draw these figures locally.</p></div>
     <div><em>Later</em><h3>Statistics in your browser</h3><p>The mixed models above, once they are validated in that setting.</p></div>
   </div>
-  <p style="margin-top:22px">To follow progress, watch this site's public repository: <a href="https://github.com/syncytium2/fireflies-site">github.com/syncytium2/fireflies-site</a>.</p>
+  <p style="margin-top:22px">Cite: DeFazio R (2026). fireflies, version 0.1.0. <a href="https://doi.org/10.5281/zenodo.25205043">doi:10.5281/zenodo.25205043</a>. Source: <a href="https://github.com/syncytium2/fireflies-r">fireflies-r</a> (the package) and <a href="https://github.com/syncytium2/fireflies-site">fireflies-site</a> (this site).</p>
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <p>All data on this page are simulated: four made-up groups and a made-up drug. Nothing here is a finding. Site v0.2.</p>
+  <p>All data on this page are simulated: four made-up groups and a made-up drug. Nothing here is a finding. Site v0.3.</p>
 </div></footer>
 
 <script>

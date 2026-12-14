@@ -1,0 +1,27 @@
+# fireflies
+
+> fireflies is an R package and command-line tool (MIT, version 0.1.0) that checks calcium-imaging event data recorded as cells within slices within animals, before it is plotted or modeled. A settings CSV maps any lab's column names to roles (animal, slice, cell, condition, group, event count, measures). `fireflies check` reports every problem with the rows involved, drops no row, prints text or JSON (`--json`), and exits 0 (no warnings), 1 (warnings), 2 (export refused: a declared column is missing) or 64 (usage or settings error). `plot` and `stats` are planned and not yet available.
+
+Install: `Rscript -e 'install.packages("remotes"); remotes::install_github("syncytium2/fireflies-r")'`, then `Rscript -e 'fireflies::install_cli()'` to put `fireflies` in `~/.local/bin`. Requires R 4.1 or later; depends only on base R and jsonlite.
+
+Typical use: `fireflies settings-template --out settings.csv`, edit the column names, then `fireflies check export.csv --settings settings.csv --json`. On exit 1, show the findings to the person; do not edit their data to silence them. On exit 2, fix the settings, not the data. Do not work out recording windows, timing, or which cells or slices to keep from the data.
+
+All example data are simulated.
+
+## Docs
+
+- [AGENTS.md](https://raw.githubusercontent.com/syncytium2/fireflies-r/main/AGENTS.md): install, settings, exit codes and the JSON report, for coding agents
+- [Input format](https://raw.githubusercontent.com/syncytium2/fireflies-r/main/docs/input-format.md): column roles, metric types and every check
+- [README](https://raw.githubusercontent.com/syncytium2/fireflies-r/main/README.md): overview, R and shell use
+- [Agent page](https://fireflies.tonydefazio.com/agents/): the same as AGENTS.md, as a web page
+
+## Reference
+
+- [Example settings](https://raw.githubusercontent.com/syncytium2/fireflies-r/main/inst/extdata/columns-example.csv): settings for the simulated demo data
+- [Release 0.1.0](https://github.com/syncytium2/fireflies-r/releases/tag/v0.1.0): release notes
+- [Citation](https://doi.org/10.5281/zenodo.25205043): DeFazio R (2026). fireflies, version 0.1.0. doi:10.5281/zenodo.25205043
+
+## Optional
+
+- [Front page](https://fireflies.tonydefazio.com/): example figures and models on simulated data; the planned plotting and statistics
+- [webR test](https://raw.githubusercontent.com/syncytium2/fireflies-r/main/spikes/webr-kr/README.md): the planned models run in R compiled to WebAssembly
