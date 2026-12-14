@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Worker** | `fireflies-site` |
-| **Version ID** | `1eaa4210-a6eb-4af6-a961-652334259856` (2026-12-14, site v0.2: murderboard fixes, corrected model; earlier `c6f34419`, `b4ebafeb`, first deploy `5bb3d7bd`) |
+| **Version ID** | `f37613b3-0cc8-4143-b4cc-98474cdab658` (2026-12-14, site v0.3: agent page `/agents/`, `/llms.txt`, front-page status; earlier `1eaa4210` (v0.2), `c6f34419`, `b4ebafeb`, first deploy `5bb3d7bd`) |
 | **Deployed** | first 2026-12-13; latest 2026-12-14 |
-| **Site version** | 0.2 (shown in the footer; package.json still 0.1.0) |
+| **Site version** | 0.3 (shown in the footer; package.json still 0.1.0) |
 | **Account** | Tony's Cloudflare account, the same one that serves tonydefazio.com |
 
 ## Live
