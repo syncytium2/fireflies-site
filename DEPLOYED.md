@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Worker** | `fireflies-site` |
-| **Version ID** | `b4ebafeb-7b9f-410f-8163-f5798afa06c8` (2026-12-14: lead with the figure, order cells → slices → groups; first deploy `5bb3d7bd`) |
+| **Version ID** | `c6f34419-2d59-45f8-b226-b6b884dbde27` (2026-12-14: figure first on every screen, order cells → slices → groups; earlier `b4ebafeb`, first deploy `5bb3d7bd`) |
 | **Deployed** | 2026-12-13 |
 | **Site version** | 0.1.0 (v0: what the tool can do) |
 | **Account** | Tony's Cloudflare account, the same one that serves tonydefazio.com |
