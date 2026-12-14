@@ -26,7 +26,9 @@ nav .wrap{display:flex;gap:22px;align-items:center;padding:12px max(5vw,16px);fl
 nav b{font-family:Fraunces,Georgia,serif;font-size:22px;color:var(--glow);margin-right:auto}
 nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
 nav a:hover,nav a:focus-visible{color:var(--glow)}
-.hero{background:var(--deep);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead{background:var(--deep)}
+.lead h1{margin-bottom:.2em}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
 .hero p{color:var(--dim);font-size:17px}
 .sim{font-size:13px;color:var(--dim);margin-top:18px}
 #field{width:100%;aspect-ratio:4/3;display:block;border-radius:6px;background:radial-gradient(ellipse at 40% 35%,#1d3a2e,#08120e 75%)}
@@ -69,40 +71,39 @@ footer{background:var(--deep);color:var(--dim);font-size:14px;border-top:1px sol
 <body>
 <nav><div class="wrap"><b>fireflies</b><a href="#plots">Plots</a><a href="#stats">Statistics</a><a href="#more">What else</a><a href="#run">Run it yourself</a></div></nav>
 
-<header class="band hero">
-  <div>
-    <h1>Every cell, every slice, every animal on one figure</h1>
-    <p>Fireflies is an R toolkit for calcium imaging. It takes per-ROI event measurements (how often each cell fires, how big and how long its events are) and draws them at all three levels of the experiment at once. It also fits the mixed-effects models that respect that nesting.</p>
-    <p>This page shows what it makes. Running it on your own data is the next step.</p>
-    <p class="sim">Every figure and number on this page comes from simulated data.</p>
-  </div>
-  <div>
-    <svg id="field" viewBox="0 0 400 300" role="img" aria-label="A field of ROIs flashing at different rates; some stay dark."></svg>
-    <div class="legend"><span>Each point is one ROI in a slice. Bright ones are firing; the dim ones are silent this window.</span></div>
-  </div>
-</header>
-
-<section class="band" id="plots"><div class="wrap">
-  <h2>Before and after, at three levels at once</h2>
-  <p>The core figure pairs each ROI with itself across a treatment. Small dots are ROIs. Colored squares joined by lines are the slice means, one color per slice. Black points are the group mean ± SE of the slice means.</p>
+<header class="band lead" id="plots"><div class="wrap">
+  <h1>Every cell, every slice, every animal on one figure</h1>
+  <p class="sim">Simulated data: four made-up groups, A to D, before and after a made-up drug.</p>
   <div class="ctl">
     <div class="seg" id="metric" role="group" aria-label="Measure"><button data-v="freq" aria-pressed="true">Frequency</button><button data-v="amp" aria-pressed="false">Amplitude</button><button data-v="width" aria-pressed="false">Width</button></div>
     <div class="seg" id="layer" role="group" aria-label="Layers"><button data-v="rois" aria-pressed="true">ROIs + slices</button><button data-v="slices" aria-pressed="false">Slices only</button></div>
     <div class="seg" id="brk" role="group" aria-label="Brackets"><button data-v="stats" aria-pressed="true">Brackets</button><button data-v="plain" aria-pressed="false">None</button></div>
   </div>
   <div class="fig"><img id="ba" src="assets/ba-freq-rois-stats.png" alt="Before/after figure, four groups, baseline and drug" width="1408" height="660"></div>
-  <p class="cap" id="bacap"></p>
+  <p class="cap"><b>Read each window from the outside in: cells, slices, groups.</b> Small dots on the tick are ROIs (cells). Colored squares beside them are the slice means, one color per slice, joined across the treatment. Black points furthest in are the group mean ± SE of the slice means. <span id="bacap"></span></p>
   <div class="keys">
     <div><b>Silent ROIs stay on the axis</b><span>A cell that never fires is a zero, not a missing value. The pseudolog frequency axis keeps a real zero row for them.</span></div>
     <div><b>Paper axes, fixed</b><span>Axis ranges and ticks come from saved presets, so every figure in a set shares one scale.</span></div>
     <div><b>Off-scale points are counted</b><span>Values above the axis cap are reported on the figure, never silently dropped.</span></div>
   </div>
-</div></section>
+</div></header>
+
+<section class="band hero">
+  <div>
+    <h2>What fireflies is</h2>
+    <p>Fireflies is an R toolkit for calcium imaging. It takes per-ROI event measurements (how often each cell fires, how big and how long its events are) and draws them at all three levels of the experiment at once. It also fits the mixed-effects models that respect that nesting.</p>
+    <p>This page shows what it makes. Running it on your own data is the next step.</p>
+  </div>
+  <div>
+    <svg id="field" viewBox="0 0 400 300" role="img" aria-label="A field of ROIs flashing at different rates; some stay dark."></svg>
+    <div class="legend"><span>Each point is one ROI in a slice. Bright ones are firing; the dim ones are silent this window.</span></div>
+  </div>
+</section>
 
 <section class="band alt"><div class="wrap two">
   <div>
     <h2>Group differences at baseline</h2>
-    <p>The same three layers, one column per group: ROIs, slice means beside them, and the mean of slices with its SE. Use it to compare groups before any drug goes on.</p>
+    <p>The same three layers, in the same order, one column per group: ROIs on the tick, slice means beside them, then the mean of slices with its SE. Use it to compare groups before any drug goes on.</p>
     <div class="ctl"><div class="seg" id="bmetric" role="group" aria-label="Measure"><button data-v="freq" aria-pressed="true">Frequency</button><button data-v="amp" aria-pressed="false">Amplitude</button><button data-v="width" aria-pressed="false">Width</button></div></div>
   </div>
   <div class="fig"><img id="bl" src="assets/baseline-freq.png" alt="Baseline comparison across four groups" width="748" height="638"></div>
