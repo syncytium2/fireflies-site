@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>fireflies: every cell, every slice, every group on one figure</title>
+<title>fireflies: nested data, every level on one figure</title>
 <link rel="canonical" href="https://fireflies.tonydefazio.com/">
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
-<meta name="description" content="fireflies is an R toolkit in development for calcium imaging: it draws cells, slice means and group means on one figure and fits mixed models where slices, not cells, carry the drug effect. All data on this page are simulated.">
+<meta name="description" content="fireflies is an R toolkit for data nested three levels deep: cells in slices in animals, horses in races at racetracks, pupils in classes in schools. It checks the data today; figures and mixed models are in development. The example on this page is simulated calcium imaging.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fireflies.tonydefazio.com/">
-<meta property="og:title" content="fireflies: every cell, every slice, every group on one figure">
-<meta property="og:description" content="An R toolkit in development for calcium-imaging figures and mixed-model statistics. Example figures on simulated data.">
+<meta property="og:title" content="fireflies: nested data, every level on one figure">
+<meta property="og:description" content="An R toolkit for any data nested three levels deep: checks, figures and mixed models. Example figures on simulated calcium-imaging data.">
 <meta property="og:image" content="https://fireflies.tonydefazio.com/assets/ba-freq-rois-stats.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a1612">
@@ -71,6 +71,9 @@ th:first-child,td:first-child{text-align:left}
 th{color:var(--dim);font-weight:600}
 td.sig{color:var(--glow);font-weight:600}
 td.fail{text-align:left;color:var(--warm);white-space:normal}
+table.levels{max-width:820px;margin:18px 0 6px}
+.levels th,.levels td{text-align:left;white-space:normal;vertical-align:top}
+.levels td:first-child{color:var(--dim)}
 pre{background:var(--deep);border:1px solid var(--line);border-radius:6px;padding:14px 16px;overflow-x:auto;font-size:14px}
 .alt{background:var(--deep)}
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
@@ -87,7 +90,7 @@ footer{background:var(--deep);color:var(--dim);font-size:14px;border-top:1px sol
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>fireflies</b><a href="#plots">Figure</a><a href="#why">Why</a><a href="#stats">Statistics</a><a href="#run">Status</a><a href="/agents/">Agents</a></div></nav>
+<nav><div class="wrap"><b>fireflies</b><a href="#why">Why</a><a href="#fields">Fields</a><a href="#stats">Statistics</a><a href="#run">Status</a><a href="/agents/">Agents</a></div></nav>
 
 <header class="band lead" id="plots"><div class="wrap">
   <div class="fig"><picture>
@@ -100,8 +103,8 @@ footer{background:var(--deep);color:var(--dim);font-size:14px;border-top:1px sol
     <div class="seg" id="layer" role="group" aria-label="Layers shown"><button data-v="rois" aria-pressed="true">ROIs + slices</button><button data-v="slices" aria-pressed="false">Slices only</button></div>
     <div class="seg" id="brk" role="group" aria-label="Significance brackets"><button data-v="stats" aria-pressed="true">Brackets</button><button data-v="plain" aria-pressed="false">No brackets</button></div>
   </div>
-  <h1>Every cell, every slice, every group on one figure</h1>
-  <p class="lede">fireflies is an R toolkit, in development, that turns per-cell calcium-imaging measurements into figures like this one and the mixed-model statistics behind them.</p>
+  <h1>Every level of nested data on one figure</h1>
+  <p class="lede">fireflies is an R toolkit for data nested three levels deep: cells in brain slices in animals, horses in races at racetracks, runners in age groups at events, pupils in classes in schools. It checks the data, and it is growing figures like this one and the mixed models behind them. The example on this page is calcium imaging: cells, slices and mice.</p>
   <p class="cap" id="bacap"></p>
   <div class="keys">
     <div><b>Silent cells count as zero</b><span>An ROI with no events in the recording window has a frequency of zero, not a missing value, and sits on the zero row.</span></div>
@@ -112,10 +115,10 @@ footer{background:var(--deep);color:var(--dim);font-size:14px;border-top:1px sol
 
 <section class="band" id="why"><div class="wrap hero">
   <div>
-    <h2>Cells are not samples</h2>
-    <p>A calcium-imaging experiment records hundreds of cells, but they are not independent. On this page <span id="why-n">about 680 cells come from 26 brain slices from 20 mice</span>, and the drug goes onto a whole slice.</p>
-    <p>Counting cells as the replicates makes a drug effect look far more certain than it is. Leaving out cells that never fire biases the average upward. Figures drawn on different axes cannot be compared.</p>
-    <p>fireflies shows the cells, the slices and the groups together, keeps silent cells as zeros, and fits models in which the slices, not the cells, carry the drug effect.</p>
+    <h2>Rows are not samples</h2>
+    <p>Nested data have far more rows than independent samples. Horses in the same race share its pace; pupils in the same class share a teacher. In the calcium-imaging example on this page, <span id="why-n">about 680 cells come from 26 brain slices from 20 mice</span>, and the drug goes onto a whole slice.</p>
+    <p>Counting rows as the replicates makes an effect look far more certain than it is. Leaving out units with nothing to report biases the average. Figures drawn on different axes cannot be compared.</p>
+    <p>fireflies shows every level together and keeps every row. Its models let the level that received the treatment, not the rows, carry the effect.</p>
   </div>
   <div>
     <svg id="field" viewBox="0 0 400 300" role="img" aria-label="Illustration, not data: a field of points standing for the ROIs in one slice; some flash, some stay dark."></svg>
@@ -123,7 +126,23 @@ footer{background:var(--deep);color:var(--dim);font-size:14px;border-top:1px sol
   </div>
 </div></section>
 
-<section class="band alt"><div class="wrap two">
+<section class="band alt" id="fields"><div class="wrap">
+  <h2>Same shape, any field</h2>
+  <p>fireflies does not know it is looking at cells. A settings file says which columns hold the three levels and what to call them, and the checks and reports use those names.</p>
+  <table class="levels">
+    <thead><tr><th>Field</th><th>Nested data</th><th>A measure</th></tr></thead>
+    <tbody>
+      <tr><td>Calcium imaging</td><td>cells in brain slices in animals</td><td>event rate</td></tr>
+      <tr><td>Horse racing</td><td>horses in races at racetracks</td><td>speed</td></tr>
+      <tr><td>Road running</td><td>runners in age groups at events</td><td>finish time</td></tr>
+      <tr><td>Education</td><td>pupils in classes in schools</td><td>test score</td></tr>
+      <tr><td>Hospital care</td><td>patients in wards in hospitals</td><td>length of stay</td></tr>
+    </tbody>
+  </table>
+  <p class="cap">The package ships with simulated examples of two of these: calcium imaging and horse racing. A third level is optional, and so are repeated conditions (before and after), groups, and event counts.</p>
+</div></section>
+
+<section class="band"><div class="wrap two">
   <div>
     <h2>Groups at baseline</h2>
     <p>Same layout, baseline only: ROIs at the tick, slice means beside them, then the group mean ± SE. It compares groups before the drug. It is descriptive; no baseline test is shown here.</p>
@@ -133,11 +152,11 @@ footer{background:var(--deep);color:var(--dim);font-size:14px;border-top:1px sol
   <div class="fig"><img id="bl" src="assets/baseline-freq.png" alt="" width="748" height="638"></div>
 </div></section>
 
-<section class="band" id="stats"><div class="wrap">
-  <h2>Mixed models for cells within slices within mice</h2>
+<section class="band alt" id="stats"><div class="wrap">
+  <h2>Mixed models that follow the nesting</h2>
   <div class="two">
     <div>
-      <p>Each ROI is recorded twice, at baseline and with the drug, and the drug goes onto a whole slice. So the model has a random intercept for each mouse, slice and ROI, and lets the drug effect differ from slice to slice. Its degrees of freedom for the drug effect come from the slices, not from the cells.</p>
+      <p>In the example, cells sit within slices within mice. Each ROI is recorded twice, at baseline and with the drug, and the drug goes onto a whole slice. So the model has a random intercept for each mouse, slice and ROI, and lets the drug effect differ from slice to slice. Its degrees of freedom for the drug effect come from the slices, not from the cells.</p>
       <pre id="formula"></pre>
       <p class="cap">Responses are transformed first: square root for frequency, log10 for amplitude and width. Fit with <code>afex::mixed</code> (lme4) with Kenward-Roger degrees of freedom; Type III tests with sum-to-zero contrasts. Drug-vs-baseline contrasts come from <code>emmeans</code>, Bonferroni-adjusted across the four groups. <span id="ncap"></span></p>
     </div>
@@ -155,21 +174,21 @@ footer{background:var(--deep);color:var(--dim);font-size:14px;border-top:1px sol
   <p class="refs">Methods and software: Kenward &amp; Roger (1997) <i>Biometrics</i> 53:983–997, doi:10.2307/2533558. pbkrtest: Halekoh &amp; Højsgaard (2014) <i>J Stat Softw</i> 59(9), doi:10.18637/jss.v059.i09. lme4: Bates et al. (2015) <i>J Stat Softw</i> 67(1), doi:10.18637/jss.v067.i01. lmerTest: Kuznetsova et al. (2017) <i>J Stat Softw</i> 82(13), doi:10.18637/jss.v082.i13. afex 1.5-1 (Singmann et al.), emmeans 2.0.3 (Lenth &amp; Piaskowski), R 4.5.2. The figure design is a nested-replicate plot in the spirit of SuperPlots (Lord et al., 2020, <i>J Cell Biol</i> 219:e202001064).</p>
 </div></section>
 
-<section class="band alt" id="more"><div class="wrap">
+<section class="band" id="more"><div class="wrap">
   <h2>Other features</h2>
   <div class="list">
-    <div><h3>Checks tables before plotting</h3><p>Reads the tables an event-detection pipeline exports and warns about problems it finds. It does not drop rows to make a figure work: what it receives is what it plots.</p></div>
+    <div><h3>Checks tables before plotting</h3><p>Reads any three-level table, with any column names, and warns about problems it finds. It does not drop rows to make a figure work: what it receives is what it plots.</p></div>
     <div><h3>Composes publication pages</h3><p>Lays out panels in a grid, measures in rows and recording conditions in columns, with shared axes and the count of inactive ROIs under each panel.</p></div>
     <div><h3>Annotates significance</h3><p>Draws brackets with stars or p-values, or compact letter displays, where groups that share a letter do not differ.</p></div>
     <div><h3>Exports in five formats</h3><p>PNG, PDF, SVG, TIFF and EPS at the size and resolution you set, with file names built from the dataset, measure and plot type.</p></div>
   </div>
 </div></section>
 
-<section class="band" id="run"><div class="wrap">
+<section class="band alt" id="run"><div class="wrap">
   <h2>Status: the checker is out; figures and models are next</h2>
-  <p>The figures and models on this page are used in R in one lab and are not yet packaged for others. The first part that is packaged checks your data: <a href="https://github.com/syncytium2/fireflies-r">fireflies 0.1.0</a>, an R package and command-line tool, MIT licensed. The plan is for the rest to run in your browser, on your own computer, so your recordings never leave it.</p>
+  <p>The figures and models on this page are used in R in one lab and are not yet packaged for others. The first part that is packaged checks your data, from any field: <a href="https://github.com/syncytium2/fireflies-r">fireflies</a>, an R package and command-line tool, MIT licensed. The plan is for the rest to run in your browser, on your own computer, so your data never leave it.</p>
   <div class="steps">
-    <div><em>Now</em><h3>Check your export</h3><p>In R or from a shell: one row per cell per condition, any column names. Every problem reported, no row dropped. <a href="/agents/">For coding agents</a>.</p></div>
+    <div><em>Now</em><h3>Check your export</h3><p>In R or from a shell: any three-level data, any column names. Every problem reported, no row dropped. <a href="/agents/">For coding agents</a>.</p></div>
     <div><em>Next</em><h3>Plots in your browser</h3><p>Load the same table and draw these figures locally.</p></div>
     <div><em>Later</em><h3>Statistics in your browser</h3><p>The mixed models above, once they are validated in that setting.</p></div>
   </div>
@@ -177,7 +196,7 @@ footer{background:var(--deep);color:var(--dim);font-size:14px;border-top:1px sol
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <p>All data on this page are simulated: four made-up groups and a made-up drug. Nothing here is a finding. Site v0.3.</p>
+  <p>All data on this page are simulated: four made-up groups and a made-up drug. Nothing here is a finding. Site v0.4.</p>
 </div></footer>
 
 <script>

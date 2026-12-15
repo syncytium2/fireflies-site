@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>fireflies for coding agents: the fireflies command</title>
 <link rel="canonical" href="https://fireflies.tonydefazio.com/agents/">
-<meta name="description" content="How a coding agent installs and drives fireflies, an R package and command-line tool that checks calcium-imaging event data from cells nested in slices and animals: commands, settings file, exit codes and the JSON report.">
+<meta name="description" content="How a coding agent installs and drives fireflies, an R package and command-line tool that checks data nested three levels deep (cells in slices in animals, horses in races at racetracks, pupils in classes in schools): commands, settings file, exit codes and the JSON report.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fireflies.tonydefazio.com/agents/">
 <meta property="og:title" content="fireflies for coding agents">
@@ -60,26 +60,26 @@ footer{background:var(--deep);color:var(--dim);font-size:14px;border-top:1px sol
 <nav><div class="wrap"><b><a href="/">fireflies</a></b><a href="#install">Install</a><a href="#use">Use</a><a href="#exit">Exit codes</a><a href="#json">JSON</a><a href="/llms.txt">llms.txt</a></div></nav>
 
 <header class="band lead"><div class="wrap">
-<pre><code><span class="p">$</span> fireflies check export.csv --settings settings.csv --max-rows 3
-fireflies check of export.csv: WARNINGS (1328 rows, cell level)
+<pre><code><span class="p">$</span> fireflies check results.csv --settings settings.csv --max-rows 3
+fireflies check of results.csv: WARNINGS (382 rows, horse level)
 
- group animals slices cells rows
-     A       4      6   133  266
-     B       3      6   160  320
-     C       6      7   201  376
-     D       7      7   183  366
+ group racetrack race horse rows
+  dirt         4   20   180  180
+  turf         4   22   201  202
 
-<span class="w">WARNING</span> events vs measures: 'amp_median' (per_event_size) should be missing when there are no events and above 0 when there are; 3 row(s) disagree with 'n_events'. [rows 3, 4, 8]
-<span class="w">WARNING</span> conditions: 1 slice(s) have no 'baseline' rows, so they cannot enter a before/after comparison: 'C-m03 / C-s03'. [rows 693, 694, 695, ... 26 in all]
-<span class="w">WARNING</span> labels: Column 'treatment' has labels that differ only in case or spacing: 'drug', 'Drug'. They are kept apart. [rows 36, 37, 38, ... 677 in all]
+<span class="w">WARNING</span> ids: Column &#39;race&#39; (race) is empty in 1 row(s). [rows 17]
+<span class="w">WARNING</span> measures: Column &#39;speed_m_s&#39; has text that is not a number in 1 row(s): &#39;DNF&#39;. [rows 40]
+<span class="w">WARNING</span> duplicates: 2 row(s) repeat the same horse. If each horse is measured more than once on purpose, declare the column that tells the measurements apart as role &#39;condition&#39;. If the file holds separate analyses (streams, detectors, runs), declare that column as role &#39;series&#39;. [rows 95, 382]
+NOTE    nesting: 6 race ID(s) appear under more than one racetrack: &#39;R1&#39;, &#39;R2&#39;, &#39;R3&#39;, &#39;R4&#39;, &#39;R5&#39;, &#39;R6&#39;. Each is read as a different race within its racetrack. [rows 1, 2, 3, ... 381 in all]
+NOTE    nesting: 12 horse ID(s) appear under more than one race; each is read as a different horse within its race.
 
 Rows are numbered from 1 after the header. No rows were dropped.
 <span class="p">$</span> echo $?
 1</code></pre>
-  <p class="cap">Real output of fireflies 0.1.0 on the bundled simulated data, with three problems planted. Long lines wrap to fit the screen.</p>
+  <p class="cap">Real output of fireflies 0.2.0 on the bundled simulated horse-racing data, with three problems planted: a blank race ID, &ldquo;DNF&rdquo; typed into the speed column, and a horse entered twice. Long lines wrap to fit the screen.</p>
   <h1>fireflies for coding agents</h1>
-  <p class="lede">fireflies is an R package and command-line tool that checks calcium-imaging event data recorded as cells within slices within animals, before anyone plots or models it. A coding agent can run it, branch on the exit code and read a JSON report. It reports every problem with the rows involved and drops nothing.</p>
-  <p class="dim">Today it has one working command, <code>check</code>. <code>plot</code> and <code>stats</code> are planned; they answer "not available yet" with exit code 64.</p>
+  <p class="lede">fireflies is an R package and command-line tool that checks data nested three levels deep before anyone plots or models it: horses in races at racetracks, cells in brain slices in animals, pupils in classes in schools. A coding agent can run it, branch on the exit code and read a JSON report. It reports every problem with the rows involved and drops nothing.</p>
+  <p class="dim">Today it has one working command, <code>check</code>. <code>plot</code> and <code>stats</code> are planned; they answer &ldquo;not available yet&rdquo; with exit code 64.</p>
 </div></header>
 
 <section class="band" id="install"><div class="wrap">
@@ -93,11 +93,20 @@ Rows are numbered from 1 after the header. No rows were dropped.
   <h2>Use</h2>
   <h3>Write a settings file</h3>
 <pre><code><span class="p">$</span> fireflies settings-template --out settings.csv</code></pre>
-  <p>Then edit its <code>column</code> values to the export's column names. One row per role:</p>
+  <p>Then edit its <code>column</code> values to the export's column names, and its <code>label</code> values to the names of the levels. The settings behind the run above:</p>
+<pre><code>role,column,metric_type,transform,label,unit,reference
+top,track,,,racetrack,,
+middle,race,,,race,,
+bottom,horse,,,horse,,
+group,surface,,,,,
+metric,speed_m_s,other,none,speed,m/s,
+metric,finish_time_s,other,log10,finish time,s,</code></pre>
+  <p>One row per role:</p>
   <ul>
-    <li><b>Required:</b> <code>animal</code>, <code>slice</code>, <code>condition</code> (with <code>reference</code>, for example <code>baseline</code>), <code>event_count</code>, and one <code>metric</code> row per measure.</li>
-    <li><b>Optional:</b> <code>cell</code> (leave it out when there is one row per slice), <code>group</code>, <code>condition_order</code> (a condition applied more than once), <code>series</code> (separate analyses in one file, such as two detectors).</li>
-    <li><b>Each metric's <code>metric_type</code>:</b> <code>rate</code> (0 when there are no events), <code>per_event_size</code> (missing when there are no events, above 0 otherwise), <code>per_event_spread</code> (missing when there are no events, 0 or more otherwise) or <code>other</code>.</li>
+    <li><b>Required:</b> <code>top</code> and <code>middle</code>, the outer two levels, and one <code>metric</code> row per measure.</li>
+    <li><b>Optional:</b> <code>bottom</code> (a third level), <code>condition</code> (repeated measurements of a unit, with <code>reference</code>, for example <code>baseline</code>), <code>condition_order</code> (a condition applied more than once), <code>series</code> (separate analyses in one file, such as two detectors), <code>group</code> (a grouping of <code>top</code> units) and <code>event_count</code>.</li>
+    <li><b>Each metric's <code>metric_type</code>:</b> <code>other</code> for anything not built from events; for event data, <code>rate</code> (0 when there are no events), <code>per_event_size</code> (missing when there are no events, above 0 otherwise) or <code>per_event_spread</code> (missing when there are no events, 0 or more otherwise).</li>
+    <li>The older names <code>animal</code>, <code>slice</code> and <code>cell</code> still work for <code>top</code>, <code>middle</code> and <code>bottom</code>.</li>
   </ul>
   <p>Full format and every check: <a href="https://github.com/syncytium2/fireflies-r/blob/main/docs/input-format.md">docs/input-format.md</a>.</p>
   <h3>Check</h3>
@@ -123,20 +132,23 @@ Rows are numbered from 1 after the header. No rows were dropped.
 <section class="band alt" id="json"><div class="wrap">
   <h2>The JSON report</h2>
 <pre><code>{
-  "fireflies_version": "0.1.0", "command": "check", "source": "export.csv",
-  "status": "warnings", "level": "cell", "n_rows": 1328,
-  "counts": [{"group": "A", "animals": 4, "slices": 6, "cells": 133, "rows": 266}, ...],
+  "fireflies_version": "0.2.0", "command": "check", "source": "results.csv",
+  "status": "warnings", "level": "horse",
+  "levels": {"top": "racetrack", "middle": "race", "bottom": "horse"},
+  "n_rows": 382,
+  "counts": [{"group": "dirt", "top": 4, "middle": 20, "bottom": 180, "rows": 180}, ...],
   "findings": [
-    {"check": "conditions", "severity": "warning",
-     "message": "1 slice(s) have no 'baseline' rows, so they cannot enter a before/after comparison: 'C-m03 / C-s03'.",
-     "n": 26, "rows": [693, 694, 695], "rows_truncated": true}, ...
+    {"check": "measures", "severity": "warning",
+     "message": "Column 'speed_m_s' has text that is not a number in 1 row(s): 'DNF'.",
+     "n": 1, "rows": [40], "rows_truncated": false}, ...
   ]
 }</code></pre>
   <p class="cap">Shortened from the run above with <code>--max-rows 3</code>.</p>
   <ul>
     <li><code>status</code> is <code>ok</code>, <code>warnings</code> or <code>refused</code>; <code>severity</code> is <code>error</code>, <code>warning</code> or <code>note</code>.</li>
     <li><code>rows</code> are data rows numbered from 1 after the header, at most <code>--max-rows</code> of them (50 by default). <code>n</code> is always the full count.</li>
-    <li><code>cells</code> is <code>null</code> for slice-level data. JSON goes to stdout and messages to stderr. An R startup file that prints to stdout would break the JSON.</li>
+    <li><code>levels</code> gives each level's label; <code>level</code> is the lowest one. <code>counts</code> holds distinct units per group at each level; <code>bottom</code> is <code>null</code> for two-level data.</li>
+    <li>JSON goes to stdout and messages to stderr. An R startup file that prints to stdout would break the JSON.</li>
   </ul>
 </div></section>
 
@@ -144,8 +156,8 @@ Rows are numbered from 1 after the header. No rows were dropped.
   <h2>Rules for agents</h2>
   <ul>
     <li>fireflies never drops rows. Report what it finds; leave decisions about the data to the person.</li>
-    <li>Do not work out recording windows or timing, or choose which cells or slices to keep, from the data. Those decisions are made before export.</li>
-    <li>The example data (<code>inst/extdata/demo.csv</code>) are simulated.</li>
+    <li>Do not work out recording windows or timing, or choose which units to keep, from the data. Those decisions are made before export.</li>
+    <li>The example data (<code>inst/extdata/</code>: <code>races.csv</code> and <code>demo.csv</code>) are simulated.</li>
   </ul>
   <h3>Links</h3>
   <ul>
@@ -158,7 +170,7 @@ Rows are numbered from 1 after the header. No rows were dropped.
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <p>fireflies is MIT licensed. All data on this site are simulated. Site v0.3.</p>
+  <p>fireflies is MIT licensed. All data on this site are simulated. Site v0.4.</p>
 </div></footer>
 </body>
 </html>
