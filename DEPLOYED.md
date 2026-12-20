@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Worker** | `fireflies-site` |
-| **Version ID** | `07c7b31c-4859-44fd-89e4-d1e5c9f2613d` (2026-12-14, site v0.4: any three-level nesting, "Same shape, any field", agent page leads with horse racing; earlier `f37613b3` (v0.3), `1eaa4210` (v0.2), `c6f34419`, `b4ebafeb`, first deploy `5bb3d7bd`) |
-| **Deployed** | first 2026-12-13; latest 2026-12-14 |
-| **Site version** | 0.4 (shown in the footer; package.json still 0.1.0) |
+| **Version ID** | `fee74b8b-0cea-4fd6-a1d1-b6f1f37f6a1b` (2026-12-19, site v0.5, commit `ac0c90f`: corrected claims about what the figure shows, which model it is, what is released and what the DOI covers; earlier `07c7b31c` (v0.4), `f37613b3` (v0.3), `1eaa4210` (v0.2), `c6f34419`, `b4ebafeb`, first deploy `5bb3d7bd`) |
+| **Deployed** | first 2026-12-13; latest 2026-12-19 |
+| **Site version** | 0.5 (shown in the footer; package.json still 0.1.0) |
 | **Account** | Tony's Cloudflare account, the same one that serves tonydefazio.com |
 
 ## Live
