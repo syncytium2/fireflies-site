@@ -174,6 +174,7 @@ Groups (Bonferroni over 1, measured scale):
   <h2>Rules for agents</h2>
   <ul>
     <li>fireflies never drops rows. Report what it finds; leave decisions about the data to the person.</li>
+    <li>Units with no events, or no value, come back as <code>empty units</code> warnings. Ask the person whether to keep them. Pass <code>--accept-empty</code> only after they say to keep them.</li>
     <li><code>stats</code> reports every family of contrasts and chooses none. Do not pick the one with the smaller p; ask which comparison was planned.</li>
     <li>Report a &ldquo;singular fit&rdquo; message. Do not change the random effects to make it go away.</li>
     <li>Do not work out recording windows or timing, or choose which units to keep, from the data. Those decisions are made before export.</li>

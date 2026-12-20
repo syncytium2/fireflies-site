@@ -4,7 +4,7 @@
 
 Install: `Rscript -e 'install.packages("remotes"); remotes::install_github("syncytium2/fireflies-r")'`, then `Rscript -e 'fireflies::install_cli()'` to put `fireflies` in `~/.local/bin`. Requires R 4.1 or later; also installs jsonlite, ggplot2, ggbeeswarm, scales, afex and emmeans.
 
-Typical use: `fireflies settings-template --out settings.csv`, edit the column names and level labels, then `fireflies check export.csv --settings settings.csv --json`, then `fireflies stats export.csv --settings settings.csv --measure NAME --json` or `fireflies plot export.csv --settings settings.csv --measure NAME --out FILE.pdf`. On exit 1, show the findings and messages to the person; do not edit their data to silence them. On exit 2, fix the settings, not the data. Do not work out recording windows, timing, or which units to keep from the data.
+Typical use: `fireflies settings-template --out settings.csv`, edit the column names and level labels, then `fireflies check export.csv --settings settings.csv --json`, then `fireflies stats export.csv --settings settings.csv --measure NAME --json` or `fireflies plot export.csv --settings settings.csv --measure NAME --out FILE.pdf`. On exit 1, show the findings and messages to the person; do not edit their data to silence them. Units with no events or no value are flagged as `empty units`; ask the person whether to keep them, and pass `--accept-empty` only if they say so. On exit 2, fix the settings, not the data. Do not work out recording windows, timing, or which units to keep from the data.
 
 All example data are simulated.
 
