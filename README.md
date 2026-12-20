@@ -12,7 +12,7 @@ Static site for `fireflies.tonydefazio.com`. Deployed with `npm run deploy` (Clo
 
 Model shown: `y ~ group * treatment + (1|mouse) + (1 + treatment|slice) + (1|roi)`, fit with `afex::mixed` and Kenward-Roger degrees of freedom; drug-vs-baseline contrasts from `emmeans`, Bonferroni across the four groups.
 
-Status: the site shows what the tool makes. The first packaged part, the export checker, is released as [fireflies-r](https://github.com/syncytium2/fireflies-r) 0.1.0 (doi:10.5281/zenodo.25205043). Plotting and models are in the development version of fireflies-r (functions in R, not in a release); running them in a browser is planned, not built. The model shown here is not the package's default. Kenward-Roger itself is an established method; what is still in development is fireflies' own validation of these models on real recordings, and running them in a browser.
+Status: the site shows what the tool makes. The first packaged part, the export checker, is released as [fireflies-r](https://github.com/syncytium2/fireflies-r) 0.1.0 (doi:10.5281/zenodo.25205043). Plotting and models are in the development version of fireflies-r (R functions and the commands `fireflies plot` and `fireflies stats`, not in a release); running them in a browser is planned, not built. The model shown here is the package's default. Kenward-Roger itself is an established method; what is still in development is fireflies' own validation of these models on real recordings, and running them in a browser.
 
 ## Keeping the site and the package in step
 
