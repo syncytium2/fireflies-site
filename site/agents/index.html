@@ -79,14 +79,14 @@ Rows are numbered from 1 after the header. No rows were dropped.
   <p class="cap">Real output of fireflies 0.2.0 on the bundled simulated horse-racing data, with three problems planted: a blank race ID, &ldquo;DNF&rdquo; typed into the speed column, and a horse entered twice. Long lines wrap to fit the screen.</p>
   <h1>fireflies for coding agents</h1>
   <p class="lede">fireflies is an R package and command-line tool that checks data nested three levels deep before anyone plots or models it: horses in races at racetracks, cells in brain slices in animals, pupils in classes in schools. A coding agent can run it, branch on the exit code and read a JSON report. It reports every problem with the rows involved and drops nothing.</p>
-  <p class="dim">Today it has one working command, <code>check</code>. <code>plot</code> and <code>stats</code> are planned; they answer &ldquo;not available yet&rdquo; with exit code 64.</p>
+  <p class="dim">Today it has one working command, <code>check</code>. <code>plot</code> and <code>stats</code> are planned as commands; they answer &ldquo;not available yet&rdquo; with exit code 64. In R, the development version has <code>plot_before_after()</code>, <code>plot_levels()</code>, <code>fit_nested()</code> and <code>posthoc()</code>; they are not in a release and may change.</p>
 </div></header>
 
 <section class="band" id="install"><div class="wrap">
   <h2>Install</h2>
 <pre><code><span class="p">$</span> Rscript -e 'install.packages("remotes"); remotes::install_github("syncytium2/fireflies-r")'
 <span class="p">$</span> Rscript -e 'fireflies::install_cli()'   # writes ~/.local/bin/fireflies</code></pre>
-  <p class="cap">Needs R 4.1 or later. The package depends only on base R and jsonlite. <code>~/.local/bin</code> must be on PATH. Without installing the command, <code>fireflies::cli(c("check", ...))</code> in R returns the same exit code.</p>
+  <p class="cap">Needs R 4.1 or later. This installs the development version from GitHub, which this page describes. It also installs jsonlite, ggplot2, ggbeeswarm, scales, afex and emmeans. <code>~/.local/bin</code> must be on PATH. Without installing the command, <code>fireflies::cli(c("check", ...))</code> in R returns the same exit code.</p>
 </div></section>
 
 <section class="band alt" id="use"><div class="wrap">
@@ -162,15 +162,16 @@ metric,finish_time_s,other,log10,finish time,s,</code></pre>
   <h3>Links</h3>
   <ul>
     <li>Repository: <a href="https://github.com/syncytium2/fireflies-r">github.com/syncytium2/fireflies-r</a>, with <a href="https://github.com/syncytium2/fireflies-r/blob/main/AGENTS.md">AGENTS.md</a></li>
-    <li>Release 0.1.0: <a href="https://github.com/syncytium2/fireflies-r/releases/tag/v0.1.0">notes</a></li>
+    <li>Release 0.1.0 (calcium imaging only; <code>animal</code>, <code>slice</code>, <code>condition</code> and <code>event_count</code> are required): <a href="https://github.com/syncytium2/fireflies-r/releases/tag/v0.1.0">notes</a></li>
     <li>Plain-text summary for language models: <a href="/llms.txt">/llms.txt</a></li>
   </ul>
   <h3>Cite</h3>
   <p class="cite">DeFazio R (2026). fireflies: checks for calcium-imaging event data from cells nested in slices and animals. Version 0.1.0. <a href="https://doi.org/10.5281/zenodo.25205043">https://doi.org/10.5281/zenodo.25205043</a></p>
+  <p class="cap">That DOI is for 0.1.0. The development version described on this page has no release or DOI yet.</p>
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <p>fireflies is MIT licensed. All data on this site are simulated. Site v0.4.</p>
+  <p>fireflies is MIT licensed. All data on this site are simulated. Site v0.5.</p>
 </div></footer>
 </body>
 </html>

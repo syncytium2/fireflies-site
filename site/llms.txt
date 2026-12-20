@@ -1,8 +1,8 @@
 # fireflies
 
-> fireflies is an R package and command-line tool (MIT, version 0.2.0) that checks data nested three levels deep before it is plotted or modeled: cells in brain slices in animals, horses in races at racetracks, runners in age groups at events, pupils in classes in schools. A settings CSV maps any column names to roles (`top`, `middle` and optional `bottom` levels, each with a label naming it; optional condition, group, series and event count; one or more measures). The older role names animal, slice and cell still work. `fireflies check` reports every problem with the rows involved, drops no row, prints text or JSON (`--json`), and exits 0 (no warnings), 1 (warnings), 2 (export refused: a declared column is missing) or 64 (usage or settings error). `plot` and `stats` are planned and not yet available.
+> fireflies is an R package and command-line tool (MIT; this file describes the development version on GitHub, 0.2.0.9000) that checks data nested three levels deep before it is plotted or modeled: cells in brain slices in animals, horses in races at racetracks, pupils in classes in schools. A settings CSV maps any column names to roles (`top`, `middle` and optional `bottom` levels, each with a label naming it; optional condition, group, series and event count; one or more measures). The older role names animal, slice and cell still work. `fireflies check` reports every problem with the rows involved, drops no row, prints text or JSON (`--json`), and exits 0 (no warnings), 1 (warnings), 2 (export refused: a declared column is missing) or 64 (usage or settings error). The commands `plot` and `stats` are planned and not yet available. In R, the development version has `plot_before_after()`, `plot_levels()`, `fit_nested()` and `posthoc()`; they are not in a release and may change. The only release, 0.1.0, checks calcium-imaging data only and requires the roles animal, slice, condition and event_count.
 
-Install: `Rscript -e 'install.packages("remotes"); remotes::install_github("syncytium2/fireflies-r")'`, then `Rscript -e 'fireflies::install_cli()'` to put `fireflies` in `~/.local/bin`. Requires R 4.1 or later; depends only on base R and jsonlite.
+Install: `Rscript -e 'install.packages("remotes"); remotes::install_github("syncytium2/fireflies-r")'`, then `Rscript -e 'fireflies::install_cli()'` to put `fireflies` in `~/.local/bin`. Requires R 4.1 or later; also installs jsonlite, ggplot2, ggbeeswarm, scales, afex and emmeans.
 
 Typical use: `fireflies settings-template --out settings.csv`, edit the column names and level labels, then `fireflies check export.csv --settings settings.csv --json`. On exit 1, show the findings to the person; do not edit their data to silence them. On exit 2, fix the settings, not the data. Do not work out recording windows, timing, or which units to keep from the data.
 
@@ -20,9 +20,9 @@ All example data are simulated.
 - [Example settings, calcium imaging](https://raw.githubusercontent.com/syncytium2/fireflies-r/main/inst/extdata/columns-example.csv): cells in slices in animals, with conditions and event counts
 - [Example settings, horse racing](https://raw.githubusercontent.com/syncytium2/fireflies-r/main/inst/extdata/races-settings.csv): horses in races at racetracks, no conditions or event counts
 - [Release 0.1.0](https://github.com/syncytium2/fireflies-r/releases/tag/v0.1.0): release notes
-- [Citation](https://doi.org/10.5281/zenodo.25205043): DeFazio R (2026). fireflies, version 0.1.0. doi:10.5281/zenodo.25205043
+- [Citation](https://doi.org/10.5281/zenodo.25205043): DeFazio R (2026). fireflies, version 0.1.0. doi:10.5281/zenodo.25205043. The development version has no release or DOI yet
 
 ## Optional
 
-- [Front page](https://fireflies.tonydefazio.com/): example figures and models on simulated data; the planned plotting and statistics
+- [Front page](https://fireflies.tonydefazio.com/): example figures and models on simulated data; what is released and what is in development
 - [webR test](https://raw.githubusercontent.com/syncytium2/fireflies-r/main/spikes/webr-kr/README.md): the planned models run in R compiled to WebAssembly
