@@ -1,0 +1,22 @@
+# The site must say what fireflies-r says. See tools/check-sync.mjs.
+name: Site matches package
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: fireflies-site
+      - uses: actions/checkout@v4
+        with:
+          repository: syncytium2/fireflies-r
+          path: fireflies-r
+          fetch-depth: 0
+      - run: node fireflies-site/tools/check-sync.mjs --package fireflies-r

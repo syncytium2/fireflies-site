@@ -4,7 +4,10 @@
   "private": true,
   "description": "Public front page for fireflies, on simulated data. Static; served by Cloudflare Workers assets.",
   "scripts": {
+    "check": "node tools/check-sync.mjs",
+    "check:published": "git -C ../fireflies-r fetch --tags origin && node tools/check-sync.mjs --ref origin/main",
     "dry": "wrangler deploy --dry-run",
+    "predeploy": "npm run check:published",
     "deploy": "wrangler deploy"
   },
   "devDependencies": {
