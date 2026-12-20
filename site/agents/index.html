@@ -78,8 +78,8 @@ Rows are numbered from 1 after the header. No rows were dropped.
 1</code></pre>
   <p class="cap">Real output of fireflies 0.2.0 on the bundled simulated horse-racing data, with three problems planted: a blank race ID, &ldquo;DNF&rdquo; typed into the speed column, and a horse entered twice. Long lines wrap to fit the screen.</p>
   <h1>fireflies for coding agents</h1>
-  <p class="lede">fireflies is an R package and command-line tool that checks data nested three levels deep before anyone plots or models it: horses in races at racetracks, cells in brain slices in animals, pupils in classes in schools. A coding agent can run it, branch on the exit code and read a JSON report. It reports every problem with the rows involved and drops nothing.</p>
-  <p class="dim">Today it has one working command, <code>check</code>. <code>plot</code> and <code>stats</code> are planned as commands; they answer &ldquo;not available yet&rdquo; with exit code 64. In R, the development version has <code>plot_before_after()</code>, <code>plot_levels()</code>, <code>fit_nested()</code> and <code>posthoc()</code>; they are not in a release and may change.</p>
+  <p class="lede">fireflies is an R package and command-line tool that checks data nested three levels deep, then draws and models it: horses in races at racetracks, cells in brain slices in animals, pupils in classes in schools. A coding agent can run it, branch on the exit code and read a JSON report. It reports every problem with the rows involved and drops nothing.</p>
+  <p class="dim">Three commands: <code>check</code>, <code>stats</code> and <code>plot</code>. <code>stats</code> runs the R functions <code>fit_nested()</code> and <code>posthoc()</code>; <code>plot</code> runs <code>plot_before_after()</code> or <code>plot_levels()</code>. Those two commands and four functions are in the development version, not in a release, and may change.</p>
 </div></header>
 
 <section class="band" id="install"><div class="wrap">
@@ -114,6 +114,22 @@ metric,finish_time_s,other,log10,finish time,s,</code></pre>
 <span class="p">$</span> fireflies check export.csv --settings settings.csv --labels renames.csv --max-rows 0
 <span class="p">$</span> fireflies help check</code></pre>
   <p class="cap"><code>--labels</code> renames labels (<code>column,from,to</code>) before checking. <code>--max-rows</code> sets how many row numbers each finding lists; 0 lists all.</p>
+  <h3>Model and draw</h3>
+<pre><code><span class="p">$</span> fireflies stats races.csv --settings races-settings.csv --measure speed_m_s
+...
+fireflies fit: speed_m_s (none), afex::mixed, Kenward-Roger df
+  y ~ group + (1 | top) + (1 | middle)
+  rows = 381, top = 8, middle = 41, bottom = 381
+
+  term num_df den_df     F       p
+ group      1  5.987 6.747 0.04088
+
+Groups (Bonferroni over 1, measured scale):
+    contrast estimate     SE   lower    upper    df      t       p
+ dirt - turf  -0.4086 0.1573 -0.7937 -0.02349 5.987 -2.598 0.04088
+<span class="p">$</span> fireflies plot races.csv --settings races-settings.csv --measure speed_m_s --out speed.pdf</code></pre>
+  <p class="cap">Real output of the development version on simulated data; the check report that comes first is cut. Each track has one surface, so the test rests on 8 racetracks, not on 41 races or 381 horses.</p>
+  <p>Both commands run the checks first and take <code>--json</code>. <code>--compare a,b</code> picks conditions, in recording order; <code>--series x</code> is required when the file holds several series. <code>plot</code> writes .pdf or .png and never overwrites. <code>fireflies help stats</code> and <code>fireflies help plot</code> list every option.</p>
 </div></section>
 
 <section class="band" id="exit"><div class="wrap">
@@ -122,9 +138,10 @@ metric,finish_time_s,other,log10,finish time,s,</code></pre>
     <thead><tr><th>exit</th><th>meaning</th><th>what an agent should do</th></tr></thead>
     <tbody>
       <tr><td>0</td><td>No warnings.</td><td>Proceed.</td></tr>
-      <tr><td>1</td><td>Warnings; the report is complete.</td><td>Read the findings and show them to the person. Do not edit their data to silence them.</td></tr>
+      <tr><td>1</td><td>Warnings from the checks, or messages from the model or figure; the output is complete.</td><td>Read <code>findings</code> and <code>messages</code> and show them to the person. Do not edit their data to silence them.</td></tr>
       <tr><td>2</td><td>Refused: a declared column is not in the file.</td><td>Fix the settings (the column names), not the data.</td></tr>
-      <tr><td>64</td><td>Usage or settings error; the message is on stderr.</td><td>Fix the command or the settings file.</td></tr>
+      <tr><td>64</td><td>Usage, settings or model error; the message is on stderr.</td><td>Fix the command or the settings file.</td></tr>
+      <tr><td>70</td><td>Internal error; the message is on stderr.</td><td>Report it as a bug. Do not read it as a result.</td></tr>
     </tbody>
   </table></div>
 </div></section>
@@ -148,6 +165,7 @@ metric,finish_time_s,other,log10,finish time,s,</code></pre>
     <li><code>status</code> is <code>ok</code>, <code>warnings</code> or <code>refused</code>; <code>severity</code> is <code>error</code>, <code>warning</code> or <code>note</code>.</li>
     <li><code>rows</code> are data rows numbered from 1 after the header, at most <code>--max-rows</code> of them (50 by default). <code>n</code> is always the full count.</li>
     <li><code>levels</code> gives each level's label; <code>level</code> is the lowest one. <code>counts</code> holds distinct units per group at each level; <code>bottom</code> is <code>null</code> for two-level data.</li>
+    <li><code>stats</code> adds the <code>formula</code>, <code>n</code> per level, <code>excluded</code> rows, <code>anova</code>, <code>contrasts</code> and <code>messages</code>; <code>plot</code> adds <code>out</code>, the <code>axis</code>, counts of values beyond it, and <code>messages</code>. Every field: <a href="https://github.com/syncytium2/fireflies-r/blob/main/AGENTS.md">AGENTS.md</a>.</li>
     <li>JSON goes to stdout and messages to stderr. An R startup file that prints to stdout would break the JSON.</li>
   </ul>
 </div></section>
@@ -156,6 +174,8 @@ metric,finish_time_s,other,log10,finish time,s,</code></pre>
   <h2>Rules for agents</h2>
   <ul>
     <li>fireflies never drops rows. Report what it finds; leave decisions about the data to the person.</li>
+    <li><code>stats</code> reports every family of contrasts and chooses none. Do not pick the one with the smaller p; ask which comparison was planned.</li>
+    <li>Report a &ldquo;singular fit&rdquo; message. Do not change the random effects to make it go away.</li>
     <li>Do not work out recording windows or timing, or choose which units to keep, from the data. Those decisions are made before export.</li>
     <li>The example data (<code>inst/extdata/</code>: <code>races.csv</code> and <code>demo.csv</code>) are simulated.</li>
   </ul>
