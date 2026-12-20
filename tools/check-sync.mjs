@@ -79,9 +79,9 @@ check(text['site/llms.txt'].includes(version), `site/llms.txt: does not name the
 for (const f of ['site/agents/index.html', 'site/llms.txt', 'fireflies-r/README.md', 'fireflies-r/AGENTS.md'])
   for (const c of ['plot', 'stats'])
     check(commands.includes(c) !== /commands? (fireflies )?plot|planned as commands/i.test(text[f]), `${f}: the ${c} command is ${commands.includes(c) ? 'available but called planned' : 'not available, and the page does not say so'}`);
-check(random === '(1 + condition | middle)', `fit_nested() now defaults to random = "${random}": rewrite the default-model sentence in site/index.html and README.md, then this check`);
+check(random === '(1 | top) + (1 + condition | middle) + (1 | bottom)', `fit_nested() now defaults to random = "${random}": rewrite the default-model sentence in site/index.html and README.md, then this check`);
 for (const f of ['site/index.html', 'fireflies-r/README.md'])
-  check(/random intercept and condition effect for each middle-level unit/.test(text[f]) && /no other random effects/.test(text[f]), `${f}: the default-model sentence is missing or changed`);
+  check(/random intercept for every unit at each level/.test(text[f]) && /condition effect for each middle-level unit/.test(text[f]) && !/not the package's default/.test(text[f]), `${f}: the default-model sentence is missing or changed`);
 
 const num = v => v.split('.').map(Number);
 const newer = (a, b) => { const [x, y] = [num(a), num(b)]; for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) > (y[i] ?? 0); return false; };
